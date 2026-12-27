@@ -217,6 +217,12 @@ const LOOK={
  profesor:{j:'#f5f5f0',s:'#6a8f3c',p:'#4a5468',k:'#e4bb9c',h:'#c9c3c9',glass:1,w:'gun',big:1.32,en:1},
  sevki:{j:'#3d5a3a',s:'#c22f36',p:'#33283f',k:'#e0ad88',h:'#8a4b1f',beard:1,scar:1,w:'bat',big:1.45,en:1},
  kervan:{j:'#7a5138',s:'#e8d3a8',p:'#4a3a2c',k:'#bd8059',h:'#2b1d22',mus:1,beard:1,w:'rifle',big:1.42,en:1},
+ bl0:{j:'#f8f4ec',s:'#c8202f',p:'#2b2333',k:'#e0ad88',h:'#2b1d22',mus:1,b:['kravat']},
+ bl1:{j:'#5a6a8a',s:'#d8cfc4',p:'#33283f',k:'#b9805a',h:'#4d3a3a',beard:1,hat:'kasket',hc:'#6b4a30',big:1.2},
+ bl2:{j:'#fff8ea',s:'#c8202f',p:'#33283f',k:'#e8b48e',h:'',mus:2,fat:1,big:1.35,b:['reflek']},
+ bl3:{j:'#6b3a24',s:'#2b2333',p:'#2b2333',k:'#c98f69',h:'#b9b0b4',beard:1,hat:'bant',hc:'#e0a526',big:1.35,kisa:1},
+ bl4:{j:'#1b4a86',s:'#fff',p:'#22384a',k:'#c99470',h:'#d9d2d2',beard:1,cap:'#fff',big:1.3},
+ bl5:{j:'#a81f2b',s:'#1e1a22',p:'#1e1a22',k:'#bd8059',h:'',mus:2,fat:1,scar:1,big:1.5,kisa:1,b:['kemer']},
  golge:{j:'#141020',s:'#8a2f86',p:'#141020',k:'#b9a4a0',h:'#141020',hood:1,glass:1,w:'rifle',big:1.5,en:1},
  saglikci:{j:'#d8322f',s:'#fff',p:'#22303d',k:'#c98f69',h:'#2b1d22',w:'bag',hat:'hems',hc:'#fff',b:['reflek']},
  torbaci:{j:'#77697a',s:'#4d3f52',p:'#4a4252',k:'#d3a283',h:'#4d3a3a',hood:1,w:'fist',en:1},
@@ -290,7 +296,7 @@ function man(c,x,y,L,t,walk,dir=1,sc=1,atk=0){
   if(L.mus==2){c.strokeStyle='#1f161c';c.lineWidth=2;c.beginPath();c.moveTo(-1,-24.500);c.quadraticCurveTo(1,-21.500,4,-23.200);c.quadraticCurveTo(7.500,-21.500,9.500,-25);c.stroke()}else if(L.mus){c.fillStyle=L.h;c.fillRect(2,-23.2,5,1.6)}
   if(L.scar){c.strokeStyle='#8c2b2b';c.lineWidth=1.1;c.beginPath();c.moveTo(1,-28);c.lineTo(3.8,-21.5);c.stroke()}
   // ön kol + silah
-  const a=atk>0?atk:0,hx=8+a*5,hy=-14-a*2;c.strokeStyle=L.j;c.lineWidth=3.8;c.beginPath();c.moveTo(4.5,-17);c.lineTo(hx,hy);c.stroke();
+  const a=atk>0?atk:0,hx=8+a*5,hy=-14-a*2;if(L.kolsuz){c.restore();return}c.strokeStyle=L.j;c.lineWidth=3.8;c.beginPath();c.moveTo(4.5,-17);c.lineTo(hx,hy);c.stroke();
   c.save();c.translate(hx,hy);
   if(L.w=='bat'){c.rotate(-.9+a*1.7);c.strokeStyle='#a9743f';c.lineWidth=2.8;c.beginPath();c.moveTo(0,2);c.lineTo(0,-15);c.stroke()}
   if(L.w=='gun'){c.fillStyle='#191320';c.fillRect(0,-3,8,2.6);c.fillRect(0,-2,2.6,4.6)}
